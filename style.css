@@ -1,0 +1,67 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #f3f4f6;
+  color: #1f2937;
+}
+
+.kart {
+  max-width: 560px;
+  margin: 40px auto;
+  padding: 24px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+h1 { margin-top: 0; }
+
+#gorev-formu { display: flex; gap: 8px; }
+
+#gorev-girdisi {
+  flex: 1;
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+}
+
+button {
+  padding: 8px 14px;
+  font-size: 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+#gorev-formu button { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+
+.filtreler { display: flex; gap: 8px; margin: 16px 0; }
+.filtreler .secili { background: #1f2937; color: #ffffff; }
+
+#gorev-listesi { list-style: none; padding: 0; margin: 0; }
+
+#gorev-listesi li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+#gorev-listesi li span { flex: 1; }
+#gorev-listesi li.tamam span { text-decoration: line-through; color: #9ca3af; }
+
+.sil { border: none; color: #dc2626; background: transparent; }
+
+.sayac { color: #6b7280; font-size: 14px; }
+
+.hata {
+  padding: 10px;
+  background: #fef2f2;
+  color: #991b1b;
+  border-radius: 8px;
+}

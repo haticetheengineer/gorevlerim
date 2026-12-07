@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Görevlerim</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="kart">
+    <h1>Görevlerim</h1>
+
+    <p id="hata" class="hata" hidden></p>
+
+    <form id="gorev-formu">
+      <input id="gorev-girdisi" type="text" placeholder="Yeni görev yaz..." maxlength="100" autocomplete="off">
+      <button type="submit">Ekle</button>
+    </form>
+
+    <div class="filtreler">
+      <button type="button" data-durum="tumu" class="secili">Tümü</button>
+      <button type="button" data-durum="aktif">Aktif</button>
+      <button type="button" data-durum="tamamlanan">Tamamlanan</button>
+    </div>
+
+    <ul id="gorev-listesi"></ul>
+
+    <p id="sayac" class="sayac"></p>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
