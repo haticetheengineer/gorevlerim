@@ -1,0 +1,14 @@
+{
+  "name": "gorevlerim",
+  "version": "1.0.0",
+  "description": "Supabase kullanan basit yapılacaklar listesi (Electron masaüstü uygulaması)",
+  "main": "main.js",
+  "author": "Hatice Tekis",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^45.6.1"
+  }
+}

@@ -1,4 +1,4 @@
-// app.js: Arayüzü yönetir ve Supabase ile konuşur. (4. hafta sonundaki hâli)
+// app.js: Arayüzü yönetir ve Supabase ile konuşur.
 
 const form = document.getElementById('gorev-formu');
 const girdi = document.getElementById('gorev-girdisi');
@@ -107,10 +107,14 @@ for (const dugme of filtreDugmeleri) {
 }
 
 async function baslat() {
-  if (!window.SUPABASE_URL || !window.SUPABASE_KEY) {
-    return hataGoster('config.js bulunamadı. config.example.js dosyasını kopyalayıp doldur.');
+  if (!window.api) {
+    return hataGoster('Bu uygulama Electron ile çalışır. Terminalde "npm start" yaz.');
   }
-  db = window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_KEY);
+  const ayarlar = await window.api.ayarlariGetir();
+  if (!ayarlar.supabaseUrl || !ayarlar.supabaseKey) {
+    return hataGoster('.env dosyası bulunamadı ya da boş. .env.example dosyasını kopyalayıp doldur.');
+  }
+  db = window.supabase.createClient(ayarlar.supabaseUrl, ayarlar.supabaseKey);
   await gorevleriYukle();
 }
 
