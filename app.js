@@ -1,4 +1,5 @@
 // app.js: Arayüzü yönetir ve Supabase ile konuşur.
+import { gorevBasligiGecerliMi, kalanGorevSayisi, gorevleriFiltrele } from './src/utils.js';
 
 const form = document.getElementById('gorev-formu');
 const girdi = document.getElementById('gorev-girdisi');
@@ -17,18 +18,8 @@ function hataGoster(mesaj) {
 }
 
 function ekraniGuncelle() {
-  // Seçili duruma göre görevleri süz
-  let gosterilecekler;
-  if (seciliDurum === 'aktif') {
-    gosterilecekler = gorevler.filter((gorev) => !gorev.is_done);
-  } else if (seciliDurum === 'tamamlanan') {
-    gosterilecekler = gorevler.filter((gorev) => gorev.is_done);
-  } else {
-    gosterilecekler = gorevler;
-  }
-
   liste.innerHTML = '';
-  for (const gorev of gosterilecekler) {
+  for (const gorev of gorevleriFiltrele(gorevler, seciliDurum)) {
     const satir = document.createElement('li');
     if (gorev.is_done) satir.classList.add('tamam');
 
@@ -48,10 +39,7 @@ function ekraniGuncelle() {
     satir.append(kutu, yazi, silDugmesi);
     liste.append(satir);
   }
-
-  // Kalan görevleri say
-  const kalan = gorevler.filter((gorev) => gorev.is_done === false).length;
-  sayac.textContent = `${kalan} görev kaldı`;
+  sayac.textContent = `${kalanGorevSayisi(gorevler)} görev kaldı`;
 }
 
 async function gorevleriYukle() {
@@ -87,9 +75,7 @@ async function gorevSil(gorev) {
 
 form.addEventListener('submit', async (olay) => {
   olay.preventDefault();
-  // Başlık kontrolü: boş olmamalı, 100 karakteri geçmemeli
-  const temiz = girdi.value.trim();
-  if (temiz.length < 1 || temiz.length > 100) {
+  if (!gorevBasligiGecerliMi(girdi.value)) {
     hataGoster('Görev başlığı 1 ile 100 karakter arasında olmalı.');
     return;
   }
